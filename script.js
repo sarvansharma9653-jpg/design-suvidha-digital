@@ -341,3 +341,192 @@
     form.reset();
   });
 })();
+
+/* ============================================================
+   v4 UI Motion, Scroll Progress, Count-Up & Ambient BG Music
+   ============================================================ */
+(() => {
+  'use strict';
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Scroll progress bar
+  const progressBar = document.getElementById('scroll-progress');
+  if (progressBar) {
+    let ticking = false;
+    const updateBar = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      progressBar.style.transform = `scaleX(${pct})`;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+    }, { passive: true });
+    updateBar();
+  }
+
+  // 2. One-time IntersectionObserver reveals
+  const revealTargets = document.querySelectorAll(
+    '.reveal, .pain-card, .svc-card, .campaign-card, .hub-card, .compare-col, .price-card, .review-card'
+  );
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach((el) => {
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 3. Smooth KPI Count-Up on Dark Stats Band
+  const counters = document.querySelectorAll('[data-count]');
+  const animateCounter = (el) => {
+    const target = Number(el.getAttribute('data-count'));
+    const dec = Number(el.getAttribute('data-decimals') || 0);
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    const start = performance.now();
+    const dur = 1100;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = (target * eased).toFixed(dec);
+      el.textContent = `${prefix}${val}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if (!reduceMotion && counters.length && 'IntersectionObserver' in window) {
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          cio.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
+    counters.forEach((c) => cio.observe(c));
+  }
+
+  // 4. Subtle crossfade pulse when switching tabs
+  document.querySelectorAll('.wf-tab, .cs-tab, .c-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.closest('.container')?.querySelector('.wf-stage, .cs-panel, .console-feed');
+      if (!target || reduceMotion) return;
+      target.classList.remove('panel-swap');
+      void target.offsetWidth;
+      target.classList.add('panel-swap');
+    });
+  });
+
+  // 5. Royalty-Free Ambient Background Music (Web Audio API warm pad loop)
+  const musicBtn = document.getElementById('music-toggle');
+  const musicLabel = document.getElementById('music-label');
+  if (musicBtn && musicLabel && (window.AudioContext || window.webkitAudioContext)) {
+    let ctx = null;
+    let masterGain = null;
+    let loopTimer = null;
+    let playing = false;
+    let userPaused = false;
+    let chordIdx = 0;
+
+    // Warm lo-fi corporate progression: Cmaj9 -> Am9 -> Fmaj7 -> G6
+    const chords = [
+      [130.81, 196.00, 246.94, 293.66, 329.63],
+      [110.00, 164.81, 196.00, 246.94, 261.63],
+      [174.61, 220.00, 261.63, 329.63],
+      [196.00, 246.94, 293.66, 329.63],
+    ];
+
+    const playChord = () => {
+      if (!ctx || !masterGain || !playing) return;
+      const now = ctx.currentTime;
+      const notes = chords[chordIdx % chords.length];
+      chordIdx++;
+      const dur = 4.6;
+
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+        osc.type = i === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(720, now);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(i === 0 ? 0.28 : 0.085, now + 1.1);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(masterGain);
+        osc.start(now);
+        osc.stop(now + dur + 0.1);
+      });
+    };
+
+    const setPlayingUI = (on) => {
+      musicBtn.classList.toggle('playing', on);
+      musicBtn.setAttribute('aria-pressed', String(on));
+      musicLabel.textContent = on ? 'Sound On' : 'Ambient Sound';
+    };
+
+    const startAudio = async () => {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!ctx) {
+        ctx = new AC();
+        masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        masterGain.connect(ctx.destination);
+      }
+      if (ctx.state === 'suspended') await ctx.resume();
+      playing = true;
+      masterGain.gain.cancelScheduledValues(ctx.currentTime);
+      masterGain.gain.setTargetAtTime(0.16, ctx.currentTime, 0.35);
+      playChord();
+      clearInterval(loopTimer);
+      loopTimer = setInterval(playChord, 4000);
+      setPlayingUI(true);
+    };
+
+    const stopAudio = () => {
+      playing = false;
+      clearInterval(loopTimer);
+      if (ctx && masterGain) {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2);
+      }
+      setPlayingUI(false);
+    };
+
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (playing) {
+        userPaused = true;
+        stopAudio();
+      } else {
+        userPaused = false;
+        startAudio().catch(() => setPlayingUI(false));
+      }
+    });
+
+    // Gentle opt-in: start softly on first user click anywhere on page (browser autoplay compliant)
+    const onFirstGesture = () => {
+      document.removeEventListener('pointerdown', onFirstGesture);
+      if (!playing && !userPaused) {
+        startAudio().catch(() => setPlayingUI(false));
+      }
+    };
+    document.addEventListener('pointerdown', onFirstGesture, { once: true });
+  }
+})();
