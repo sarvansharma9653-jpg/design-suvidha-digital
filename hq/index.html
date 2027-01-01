@@ -4,259 +4,261 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Design Suvidha AI HQ — Central Command Dashboard</title>
-  <link rel="icon" type="image/png" href="../favicon-32x32.png">
+  <title>Design Suvidha AI Team — Live Virtual Agency Office</title>
+  <link rel="icon" type="image/png" href="/favicon-32x32.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./hq.css">
+  <link rel="stylesheet" href="/hq/hq.css">
 </head>
 <body>
-  <div class="hq-shell">
-    <!-- Sidebar -->
-    <aside class="hq-side">
-      <div class="hq-brand">
-        <div class="hq-logo">DS</div>
+  <!-- Sticky Top Website Navbar -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="/hq">
+        <div class="brand-mark">DS</div>
         <div>
-          <strong>Design Suvidha</strong>
-          <span>AI Company HQ · 22 Agents</span>
+          <strong>Design Suvidha AI</strong>
+          <span>Virtual Agency Office · 22 Agents</span>
         </div>
-      </div>
+      </a>
 
-      <div class="hq-mode-pill">
-        <span class="dot-live"></span>
-        Mode: <strong>Semi-Automatic</strong>
-      </div>
-
-      <nav class="hq-nav" aria-label="Dashboard sections">
-        <button class="nav-item active" data-tab="overview">Overview</button>
-        <button class="nav-item" data-tab="agents">All Agents <span class="badge" id="nav-active-count">22</span></button>
-        <button class="nav-item" data-tab="social">Social Media <span class="badge">6</span></button>
-        <button class="nav-item" data-tab="leads">Lead Hunter <span class="badge" id="nav-leads-count">0</span></button>
-        <button class="nav-item" data-tab="approvals">Email &amp; WA Queue <span class="badge warn" id="nav-appr-count">4</span></button>
-        <button class="nav-item" data-tab="sales">Sales &amp; ₹1L Goal</button>
-        <button class="nav-item" data-tab="reports">CEO Report</button>
-        <button class="nav-item" data-tab="stack">Tech Stack</button>
+      <nav class="top-links" aria-label="Primary">
+        <button class="tab-link active" data-tab="office">Our Team</button>
+        <button class="tab-link" data-tab="workspace">Workspaces</button>
+        <button class="tab-link" data-tab="leads">Leads <span class="pill-mini" id="nav-leads">0</span></button>
+        <button class="tab-link" data-tab="approvals">Approvals <span class="pill-mini warn" id="nav-appr">4</span></button>
+        <button class="tab-link" data-tab="sales">₹1L Goal</button>
+        <button class="tab-link" data-tab="reports">CEO Report</button>
       </nav>
 
-      <div class="hq-side-foot">
-        <a href="https://digital.designsuvidha.com" target="_blank" rel="noopener noreferrer">↗ Digital Website</a>
-        <a href="https://www.designsuvidha.com/crm" target="_blank" rel="noopener noreferrer">↗ WhatsApp CRM</a>
-        <a href="https://designsuvidha.com" target="_blank" rel="noopener noreferrer">↗ Printing Store</a>
+      <div class="nav-right">
+        <span class="live-clock" id="ist-clock">--:-- IST</span>
+        <a class="nav-ext" href="https://www.designsuvidha.com/crm" target="_blank" rel="noopener noreferrer">CRM ↗</a>
+        <a class="nav-ext" href="https://digital.designsuvidha.com" target="_blank" rel="noopener noreferrer">Website ↗</a>
       </div>
-    </aside>
+    </div>
+  </header>
 
-    <!-- Main Workspace -->
-    <main class="hq-main">
-      <header class="hq-top">
+  <main class="container">
+    <!-- TAB 1: OUR TEAM (VIRTUAL OFFICE WEBSITE) -->
+    <section class="page-section active" id="tab-office">
+      <!-- Hero Banner -->
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="hero-eyebrow"><span class="pulse-dot"></span> SEMI-AUTOMATIC AI OFFICE · <span id="hero-active-count">22</span> / 22 AGENTS ONLINE</div>
+          <h1>Meet your <span>24×7 AI Team</span> running Design Suvidha.</h1>
+          <p>1 AI CEO + 6 Department Heads + 21 Specialist Sub-Agents working across <strong>Instagram, Facebook, YouTube, Google Business Profile, LinkedIn &amp; X</strong>. Drafts &amp; research run automatically — final posts, Emails &amp; WhatsApp sends wait for your approval.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="btn-copy-brief">Copy Daily CEO Brief</button>
+            <button class="btn-ghost" data-jump="approvals">Review Approvals (4)</button>
+            <button class="btn-ghost" id="btn-toggle-all">Pause Non-CEO</button>
+          </div>
+          <div class="hero-kpis">
+            <div><strong id="kpi-agents">22/22</strong><span>Agents Active</span></div>
+            <div><strong>626+</strong><span>Verified Meta Leads</span></div>
+            <div><strong>₹7.88</strong><span>Lowest Verified CPL</span></div>
+            <div><strong id="kpi-rev">₹0</strong><span>of ₹1,00,000 Goal</span></div>
+          </div>
+        </div>
+
+        <!-- AI CEO Spotlight Card -->
+        <article class="ceo-spotlight">
+          <div class="ceo-photo-wrap">
+            <img src="/hq/avatars/ceo-aarav.jpg" alt="Aarav Mehta — AI CEO & Master Manager" class="ceo-photo">
+            <span class="status-badge online"><i class="pulse-dot"></i> WORKING</span>
+          </div>
+          <div class="ceo-body">
+            <span class="dept-tag">1. EXECUTIVE · MASTER MANAGER</span>
+            <h2>Aarav Mehta</h2>
+            <p class="role-sub">AI CEO &amp; Master Manager Agent</p>
+            <div class="live-task">
+              <small>CURRENTLY DOING</small>
+              <span id="ceo-ticker">Assigning today's sprint to all 6 departments &amp; checking ₹1L pipeline...</span>
+            </div>
+            <div class="ceo-meta">
+              <button class="btn-sm btn-primary" data-inspect="ceo">Open CEO Desk →</button>
+              <button class="btn-sm btn-ghost" data-toggle-head="ai_ceo" id="ceo-toggle-btn">Active</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Revenue Bar -->
+      <div class="strip-card">
+        <div class="strip-head">
+          <div>
+            <strong>Jan 2027 ₹1,00,000 Revenue Sprint</strong>
+            <span class="muted"> — Track won retainers &amp; setups (ad spend billed separately to client)</span>
+          </div>
+          <strong class="txt-lime" id="goal-pct">0%</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="goal-fill" style="width:0%"></div></div>
+      </div>
+
+      <!-- 6 Department Heads Visual Team Grid -->
+      <div class="section-head">
         <div>
-          <h1 id="page-title">Command Center Overview</h1>
-          <p id="page-sub">1 AI CEO + 21 Sub-Agents across 7 Departments · Approval required before posting or messaging.</p>
+          <h2>Department Heads &amp; Live Work</h2>
+          <p>Click any team member to inspect their sub-agents, current task queue &amp; Pause/Resume controls.</p>
         </div>
-        <div class="hq-top-actions">
-          <span class="ist-clock" id="ist-clock">--:-- IST</span>
-          <button class="btn-ghost" id="btn-pause-all">Pause Non-CEO</button>
-          <button class="btn-primary" id="btn-copy-ceo-brief">Copy Daily Brief</button>
+        <div class="filter-pills">
+          <button class="chip active" data-dept-filter="all">All 6 Depts</button>
+          <button class="chip" data-dept-filter="growth">Growth &amp; Content</button>
+          <button class="chip" data-dept-filter="revenue">Leads &amp; Sales</button>
+          <button class="chip" data-dept-filter="ops">Analytics &amp; Support</button>
         </div>
-      </header>
+      </div>
 
-      <!-- TAB 1: OVERVIEW -->
-      <section class="tab-panel active" id="tab-overview">
-        <div class="kpi-grid">
-          <div class="kpi-card accent-orange">
-            <span class="kpi-label">Active AI Agents</span>
-            <strong class="kpi-val" id="kpi-agents">22 / 22</strong>
-            <span class="kpi-note">7 departments running Semi-Auto</span>
-          </div>
-          <div class="kpi-card accent-green">
-            <span class="kpi-label">Verified Meta Leads</span>
-            <strong class="kpi-val">626+</strong>
-            <span class="kpi-note">Lowest CPL ₹7.88 · 297K+ Reach</span>
-          </div>
-          <div class="kpi-card accent-purple">
-            <span class="kpi-label">Active Platforms</span>
-            <strong class="kpi-val">6</strong>
-            <span class="kpi-note">IG · FB · YT · GBP · LinkedIn · X</span>
-          </div>
-          <div class="kpi-card accent-lime">
-            <span class="kpi-label">Monthly Revenue Goal</span>
-            <strong class="kpi-val" id="kpi-rev">₹0</strong>
-            <span class="kpi-note">Target: ₹1,00,000 / month</span>
-          </div>
-        </div>
+      <div class="team-grid" id="team-grid"></div>
 
-        <div class="panel-card goal-bar-card">
-          <div class="row-between">
-            <div>
-              <h3>Jan 2027 ₹1,00,000 Sprint Progress</h3>
-              <p class="muted">Track won retainers &amp; setups (ad spend separate from client).</p>
-            </div>
-            <strong id="goal-pct" class="txt-lime">0%</strong>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="goal-fill" style="width:0%"></div></div>
+      <!-- Full 22-Agent Roster -->
+      <div class="section-head" style="margin-top:42px;">
+        <div>
+          <h2>All 22 Individual AI Agents</h2>
+          <p>Toggle any individual role Active or Paused — state is saved automatically in your browser.</p>
         </div>
+        <button class="btn-ghost" id="btn-resume-all">Resume All (22)</button>
+      </div>
+      <div id="roster-container"></div>
+    </section>
 
-        <div class="two-col">
-          <div class="panel-card">
-            <h3>7-Department Live Status</h3>
-            <div class="dept-mini-list" id="overview-depts"></div>
-          </div>
-          <div class="panel-card">
-            <h3>Approval Workflow (Semi-Auto Rules)</h3>
-            <ul class="rule-list">
-              <li><span class="pill-ok">AUTO</span> Research, competitor audits &amp; daily briefs</li>
-              <li><span class="pill-ok">AUTO</span> Reels scripts, Google TTS voiceover &amp; carousels</li>
-              <li><span class="pill-ok">AUTO</span> Lead scoring (0–10 ICP) &amp; quotation drafts</li>
-              <li><span class="pill-wait">APPROVAL</span> Every Social Media post &amp; schedule click</li>
-              <li><span class="pill-wait">APPROVAL</span> Every Email &amp; WhatsApp message send</li>
-              <li><span class="pill-wait">APPROVAL</span> Final client quotation &amp; commercial offer</li>
-            </ul>
-          </div>
+    <!-- TAB 2: WORKSPACES (6 SOCIAL PLATFORMS + TECH STACK) -->
+    <section class="page-section" id="tab-workspace">
+      <div class="section-head">
+        <div>
+          <h2>Social Media Publishing Queue (6 Platforms)</h2>
+          <p>Managed by <strong>Ananya Sharma</strong> · Keyword CTA: <strong>GROWTH</strong> · Approval required before posting.</p>
         </div>
-      </section>
+      </div>
+      <div class="platform-grid" id="platform-grid"></div>
+      <div class="panel-card" style="margin-top:18px;">
+        <h3>Upcoming Content Queue</h3>
+        <div id="social-queue" class="stack-list"></div>
+      </div>
+      <div class="section-head" style="margin-top:34px;">
+        <div>
+          <h2>Technology Stack</h2>
+          <p>What is live today vs recommended next integrations.</p>
+        </div>
+      </div>
+      <div class="stack-grid" id="stack-grid"></div>
+    </section>
 
-      <!-- TAB 2: ALL AGENTS -->
-      <section class="tab-panel" id="tab-agents">
-        <div class="panel-toolbar">
-          <p class="muted">Start, pause, or resume any AI agent individually (saved locally in your browser).</p>
+    <!-- TAB 3: LEAD HUNTER (PRIVACY-SAFE LOCAL CSV) -->
+    <section class="page-section" id="tab-leads">
+      <div class="panel-card">
+        <div class="row-between wrap">
+          <div>
+            <h2>Lead Hunter Database (Privacy-Safe)</h2>
+            <p class="muted">Managed by <strong>Vikram Rathore</strong>. Import your private <code>day1-40-real-leads.csv</code> right inside your browser (stored in localStorage only — never uploaded publicly).</p>
+          </div>
           <div class="btn-group">
-            <button class="btn-ghost" id="btn-resume-all">Resume All (22)</button>
+            <label class="btn-primary file-btn">Import Leads CSV<input type="file" id="csv-input" accept=".csv" hidden></label>
+            <button class="btn-ghost" id="btn-clear-leads">Clear</button>
           </div>
         </div>
-        <div id="agents-container"></div>
-      </section>
+        <div class="filter-row">
+          <input type="text" id="lead-search" class="hq-input" placeholder="Search business, city, category...">
+          <select id="lead-stage-filter" class="hq-select">
+            <option value="all">All Stages</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Qualified">Qualified</option>
+            <option value="Call Booked">Call Booked</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="hq-table">
+            <thead><tr><th>Business</th><th>City / Area</th><th>Category</th><th>Plan Fit</th><th>Stage</th><th>Action</th></tr></thead>
+            <tbody id="leads-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-      <!-- TAB 3: SOCIAL MEDIA -->
-      <section class="tab-panel" id="tab-social">
-        <div class="panel-card">
-          <h3>6 Connected Target Platforms</h3>
-          <div class="platform-grid" id="platform-grid"></div>
-        </div>
-        <div class="panel-card">
-          <div class="row-between">
-            <h3>Content Publishing Queue (Approval Required)</h3>
-            <span class="muted">Comment keyword: <strong>GROWTH</strong></span>
+    <!-- TAB 4: EMAIL & WHATSAPP APPROVAL QUEUE -->
+    <section class="page-section" id="tab-approvals">
+      <div class="panel-card">
+        <div class="row-between wrap">
+          <div>
+            <h2>Outreach Approval Queue</h2>
+            <p class="muted">Managed by <strong>Priya Verma</strong>. Zero messages go out without your approval &amp; opt-out rules.</p>
           </div>
-          <div id="social-queue" class="stack-list"></div>
+          <button class="btn-ghost" id="btn-reset-approvals">Reset Samples</button>
         </div>
-      </section>
+        <div id="approvals-list" class="stack-list"></div>
+      </div>
+    </section>
 
-      <!-- TAB 4: LEAD HUNTER -->
-      <section class="tab-panel" id="tab-leads">
+    <!-- TAB 5: SALES & ₹1L GOAL -->
+    <section class="page-section" id="tab-sales">
+      <div class="two-col">
         <div class="panel-card">
-          <div class="row-between wrap">
-            <div>
-              <h3>Lead Hunter Database (Privacy-Safe Local Import)</h3>
-              <p class="muted">Import your private <code>day1-40-real-leads.csv</code> right in your browser. Data stays inside <strong>localStorage</strong> only (never uploaded publicly).</p>
-            </div>
-            <div class="btn-group">
-              <label class="btn-primary file-btn">
-                Import Leads CSV
-                <input type="file" id="csv-input" accept=".csv" hidden>
-              </label>
-              <button class="btn-ghost" id="btn-clear-leads">Clear Local List</button>
-            </div>
-          </div>
-          <div class="filter-row">
-            <input type="text" id="lead-search" class="hq-input" placeholder="Search business, city, category...">
-            <select id="lead-stage-filter" class="hq-select">
-              <option value="all">All Stages</option>
-              <option value="New">New</option>
-              <option value="Contacted">Contacted</option>
-              <option value="Qualified">Qualified</option>
-              <option value="Call Booked">Call Booked</option>
-              <option value="Closed">Closed</option>
+          <h3>Add Call / Proposal / Client Deal</h3>
+          <p class="muted" style="margin-bottom:12px;">Managed by <strong>Rohan Kulkarni</strong> · Sales &amp; Closing Head</p>
+          <form id="deal-form" class="hq-form">
+            <input type="text" id="deal-client" class="hq-input" placeholder="Client / School / Business Name" required>
+            <select id="deal-plan" class="hq-select">
+              <option value="9999">Essential Growth — ₹9,999/mo</option>
+              <option value="24999" selected>Business Scale-Up — ₹24,999/mo</option>
+              <option value="49999">Elite Brand &amp; CRM — ₹49,999/mo</option>
+              <option value="15000">One-Time Setup / Landing / Bot — ₹15,000</option>
             </select>
-          </div>
-          <div class="table-wrap">
-            <table class="hq-table">
-              <thead>
-                <tr><th>Business</th><th>City / Area</th><th>Category</th><th>Plan Fit</th><th>Stage</th><th>Action (Approval)</th></tr>
-              </thead>
-              <tbody id="leads-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: EMAIL & WHATSAPP APPROVAL QUEUE -->
-      <section class="tab-panel" id="tab-approvals">
-        <div class="panel-card">
-          <div class="row-between wrap">
-            <div>
-              <h3>Outreach Approval Queue (Preview Before Send)</h3>
-              <p class="muted">No Email or WhatsApp message leaves without your explicit click. Permission &amp; opt-out rules enforced.</p>
-            </div>
-            <button class="btn-ghost" id="btn-reset-approvals">Reset Samples</button>
-          </div>
-          <div id="approvals-list" class="stack-list"></div>
-        </div>
-      </section>
-
-      <!-- TAB 6: SALES & ₹1L GOAL -->
-      <section class="tab-panel" id="tab-sales">
-        <div class="two-col">
-          <div class="panel-card">
-            <h3>Add Appointment / Client Deal</h3>
-            <form id="deal-form" class="hq-form">
-              <input type="text" id="deal-client" class="hq-input" placeholder="Client / School / Business Name" required>
-              <select id="deal-plan" class="hq-select">
-                <option value="9999">Essential Growth — ₹9,999/mo</option>
-                <option value="24999" selected>Business Scale-Up — ₹24,999/mo</option>
-                <option value="49999">Elite Brand &amp; CRM — ₹49,999/mo</option>
-                <option value="15000">One-Time Setup / Landing / Bot — ₹15,000</option>
-              </select>
-              <select id="deal-stage" class="hq-select">
-                <option value="Call Booked">Call Booked</option>
-                <option value="Proposal Sent">Proposal Sent (Approval)</option>
-                <option value="Won">Won / Paid</option>
-              </select>
-              <input type="number" id="deal-value" class="hq-input" value="24999" min="1000" step="100" required>
-              <button type="submit" class="btn-primary">Save to Pipeline</button>
-            </form>
-          </div>
-          <div class="panel-card">
-            <h3>Recommended ₹1,00,000 Mix</h3>
-            <ul class="rule-list">
-              <li><strong>Path A:</strong> 4 × ₹24,999 (Schools/Builders) = <strong>₹99,996</strong></li>
-              <li><strong>Path B:</strong> 2 × ₹24,999 + 2 × ₹9,999 + 2 Setups = <strong>₹1,00,000+</strong></li>
-              <li><strong>Path C:</strong> 1 × ₹49,999 + 2 × ₹24,999 + 1 × ₹9,999 = <strong>₹1,09,996</strong></li>
-            </ul>
-            <p class="muted" style="margin-top:12px;">Client ad spend is always billed separately directly to Meta/Google.</p>
-          </div>
+            <select id="deal-stage" class="hq-select">
+              <option value="Call Booked">Call Booked</option>
+              <option value="Proposal Sent">Proposal Sent (Approval)</option>
+              <option value="Won">Won / Paid</option>
+            </select>
+            <input type="number" id="deal-value" class="hq-input" value="24999" min="1000" step="100" required>
+            <button type="submit" class="btn-primary">Save to Pipeline</button>
+          </form>
         </div>
         <div class="panel-card">
-          <h3>Active Deals &amp; Appointments</h3>
-          <div class="table-wrap">
-            <table class="hq-table">
-              <thead><tr><th>Client</th><th>Value (₹)</th><th>Stage</th><th>Update</th></tr></thead>
-              <tbody id="deals-tbody"></tbody>
-            </table>
-          </div>
+          <h3>Fastest ₹1,00,000 Client Mix</h3>
+          <ul class="rule-list">
+            <li><span class="pill-ok">PATH A</span> 4 × ₹24,999 (Schools/Builders) = <strong>₹99,996</strong></li>
+            <li><span class="pill-ok">PATH B</span> 2 × ₹24,999 + 2 × ₹9,999 + 2 Setups = <strong>₹1,00,000+</strong></li>
+            <li><span class="pill-ok">PATH C</span> 1 × ₹49,999 + 2 × ₹24,999 + 1 × ₹9,999 = <strong>₹1,09,996</strong></li>
+          </ul>
+          <p class="muted" style="margin-top:12px;">Client ad spend is always paid separately by the client directly to Meta/Google.</p>
         </div>
-      </section>
+      </div>
+      <div class="panel-card" style="margin-top:18px;">
+        <h3>Active Deals &amp; Appointments</h3>
+        <div class="table-wrap">
+          <table class="hq-table">
+            <thead><tr><th>Client</th><th>Value (₹)</th><th>Stage</th><th>Action</th></tr></thead>
+            <tbody id="deals-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-      <!-- TAB 7: CEO REPORT -->
-      <section class="tab-panel" id="tab-reports">
-        <div class="panel-card">
-          <div class="row-between wrap">
-            <h3>Daily AI CEO Executive Report</h3>
-            <button class="btn-primary" id="btn-copy-report">Copy Report</button>
+    <!-- TAB 6: DAILY CEO REPORT -->
+    <section class="page-section" id="tab-reports">
+      <div class="panel-card">
+        <div class="row-between wrap">
+          <div>
+            <h2>Daily AI CEO Executive Report</h2>
+            <p class="muted">Prepared by <strong>Aarav Mehta</strong> &amp; <strong>Neha Joshi</strong></p>
           </div>
-          <pre id="ceo-report-box" class="report-pre"></pre>
+          <button class="btn-primary" id="btn-copy-report">Copy Report</button>
         </div>
-      </section>
+        <pre id="ceo-report-box" class="report-pre"></pre>
+      </div>
+    </section>
+  </main>
 
-      <!-- TAB 8: TECH STACK -->
-      <section class="tab-panel" id="tab-stack">
-        <div class="panel-card">
-          <h3>Design Suvidha AI Company Technology Stack</h3>
-          <div class="stack-grid" id="stack-grid"></div>
-        </div>
-      </section>
-    </main>
+  <!-- Agent Desk Modal -->
+  <div class="modal-backdrop" id="desk-modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
   </div>
 
   <div class="toast" id="hq-toast" hidden></div>
-  <script src="./hq.js"></script>
+  <script src="/hq/hq.js"></script>
 </body>
 </html>
