@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kundan Jewellers — Malhar Road, Ludhiana (Concept Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0908;
+      --surface: #14100d;
+      --surface-2: #1d1712;
+      --gold: #d4af37;
+      --gold-soft: #f0d78c;
+      --ivory: #f8f3ea;
+      --muted: #b8aa99;
+      --line: rgba(212, 175, 55, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(ellipse 800px 500px at 75% 0%, rgba(212,175,55,0.14), transparent 60%),
+        var(--bg);
+      color: var(--ivory);
+      line-height: 1.6;
+      padding-bottom: 72px;
+    }
+    h1, h2, h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; letter-spacing: 0.01em; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 9, 8, 0.86); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 0; gap: 16px;
+    }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--ivory); }
+    .brand strong { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; letter-spacing: 0.12em; color: var(--gold-soft); }
+    .brand span { font-size: 0.68rem; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+    .nav-links { display: flex; gap: 22px; font-size: 0.85rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; transition: 0.15s; }
+    .nav-links a:hover { color: var(--gold-soft); }
+    .btn-gold {
+      background: linear-gradient(135deg, #c99a2e, #f0d78c); color: #161006;
+      text-decoration: none; padding: 10px 20px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 600; border: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-outline {
+      border: 1px solid var(--line); color: var(--gold-soft); background: transparent;
+      text-decoration: none; padding: 10px 20px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 500; display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* Hero */
+    .hero { padding: 84px 0 64px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; }
+    .eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 16px; display: inline-block;
+    }
+    .hero h1 { font-size: clamp(2.8rem, 5vw, 4.4rem); line-height: 1.03; margin-bottom: 18px; }
+    .hero h1 em { font-style: italic; color: var(--gold-soft); }
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 520px; margin-bottom: 28px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .hero-card {
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line); border-radius: 24px; padding: 36px 28px;
+      text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+    }
+    .crest {
+      width: 112px; height: 112px; border-radius: 50%; margin: 0 auto 20px;
+      border: 1.5px solid var(--gold); display: grid; place-items: center;
+      background: radial-gradient(circle, rgba(212,175,55,0.22), transparent 70%);
+      font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--gold-soft);
+    }
+    .hero-card h3 { font-size: 1.8rem; color: var(--gold-soft); margin-bottom: 6px; }
+    .hero-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .info-pill {
+      display: inline-block; border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.78rem; color: var(--ivory);
+    }
+
+    /* Sections */
+    section { padding: 62px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 40px; }
+    .sec-head h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); margin-bottom: 10px; }
+    .sec-head p { color: var(--muted); font-size: 0.94rem; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .col-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 26px 20px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .col-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .col-num { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--gold); }
+    .col-card h3 { font-size: 1.45rem; color: var(--ivory); }
+    .col-card p { font-size: 0.85rem; color: var(--muted); flex: 1; }
+    .col-card a { color: var(--gold-soft); font-size: 0.8rem; text-decoration: none; font-weight: 600; }
+
+    /* Visit + Form */
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .visit-box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+    .visit-box h3 { font-size: 1.7rem; color: var(--gold-soft); margin-bottom: 14px; }
+    .detail-row { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.92rem; }
+    .detail-row small { display: block; font-size: 0.7rem; letter-spacing: 0.14em; color: var(--gold); text-transform: uppercase; margin-bottom: 2px; }
+    .form-stack { display: flex; flex-direction: column; gap: 12px; }
+    .input {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+      padding: 12px 14px; color: var(--ivory); font-size: 0.9rem; width: 100%;
+    }
+    .input:focus { outline: none; border-color: var(--gold); }
+
+    /* Subtle Agency Preview Bar */
+    .preview-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(12, 12, 15, 0.95); border-top: 1px solid rgba(234,88,12,0.45);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; font-size: 0.82rem; backdrop-filter: blur(10px);
+    }
+    .preview-bar strong { color: #fdba74; }
+    .preview-cta {
+      background: #ea580c; color: #fff; text-decoration: none;
+      padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 0.78rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .visit-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 560px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .hero { padding: 52px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <strong>KUNDAN</strong>
+        <span>Jewellers · Ludhiana</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#collections">Collections</a>
+        <a href="#bridal">Bridal Experience</a>
+        <a href="#visit">Visit Showroom</a>
+      </nav>
+      <a class="btn-gold" href="https://wa.me/919815600992?text=Hi%20Kundan%20Jewellers%2C%20I%20would%20like%20to%20book%20a%20private%20bridal%20viewing." target="_blank" rel="noopener noreferrer">Book Viewing</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">Malhar Road · Sarabha Nagar · Ludhiana</span>
+        <h1>Heirloom <em>Bridal Craft</em> for Every Generation.</h1>
+        <p>Discover curated bridal Kundan, Polki, and heritage gold pieces crafted for Ludhiana weddings and family celebrations. Reserve a private showroom consultation on WhatsApp.</p>
+        <div class="hero-cta">
+          <a class="btn-gold" href="#visit">Schedule Showroom Visit →</a>
+          <a class="btn-outline" href="#collections">Explore Collections</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="crest">KJ</div>
+        <h3>Private Bridal Lounge</h3>
+        <p>Dedicated styling &amp; trousseau consultations at our Malhar Road showroom.</p>
+        <span class="info-pill">📞 +91 98156 00992</span>
+      </div>
+    </div>
+
+    <section id="collections">
+      <div class="sec-head">
+        <span class="eyebrow">Signature Jewellery</span>
+        <h2>Curated Collections</h2>
+        <p>Designed to pair heritage artistry with effortless modern wearability.</p>
+      </div>
+      <div class="grid-4">
+        <article class="col-card">
+          <span class="col-num">01 · BRIDAL</span>
+          <h3>Royal Kundan Sets</h3>
+          <p>Layered necklaces, maang tikkas &amp; chandbalis tailored for wedding ensembles.</p>
+          <a href="#visit">Enquire on WhatsApp →</a>
+        </article>
+        <article class="col-card">
+          <span class="col-num">02 · HERITAGE</span>
+          <h3>Polki &amp; Uncut</h3>
+          <p>Statement heirloom pieces finished with timeless hand-set craftsmanship.</p>
+          <a href="#visit">Enquire on WhatsApp →</a>
+        </article>
+        <article class="col-card">
+          <span class="col-num">03 · GOLD</span>
+          <h3>Bangles &amp; Chains</h3>
+          <p>Everyday elegance and festive gold jewellery for gifting &amp; family milestones.</p>
+          <a href="#visit">Enquire on WhatsApp →</a>
+        </article>
+        <article class="col-card">
+          <span class="col-num">04 · BESPOKE</span>
+          <h3>Custom Trousseau</h3>
+          <p>One-on-one consultations to coordinate jewellery with bridal outfits.</p>
+          <a href="#visit">Enquire on WhatsApp →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="bridal">
+      <div class="sec-head">
+        <span class="eyebrow">Why Families Choose Us</span>
+        <h2>From Online Discovery to Private Viewing</h2>
+        <p>Instant WhatsApp catalogue requests, transparent consultations, and personalized showroom styling for upcoming 2027 weddings.</p>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="visit-grid">
+        <div class="visit-box">
+          <h3>Visit Kundan Jewellers</h3>
+          <div class="detail-row"><small>Showroom Area</small>Malhar Road, Sarabha Nagar, Ludhiana, Punjab</div>
+          <div class="detail-row"><small>Phone &amp; WhatsApp</small>+91 98156 00992</div>
+          <div class="detail-row"><small>Email</small>kundanjewelz@gmail.com</div>
+          <div class="detail-row" style="border:none;"><small>Appointments</small>Walk-ins welcome · Private bridal slots available</div>
+        </div>
+        <div class="visit-box">
+          <h3>Request Catalogue / Slot</h3>
+          <form class="form-stack" id="wa-form">
+            <input class="input" id="f-name" placeholder="Your Name" required>
+            <input class="input" id="f-date" placeholder="Wedding / Event Month (e.g., Feb 2027)">
+            <select class="input" id="f-cat">
+              <option>Bridal Kundan Set</option>
+              <option>Polki &amp; Uncut Collection</option>
+              <option>Gold Bangles / Gifting</option>
+              <option>Full Bridal Trousseau</option>
+            </select>
+            <button type="submit" class="btn-gold" style="justify-content:center;">Send Inquiry on WhatsApp →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="preview-bar">
+    <span><strong>Concept Preview:</strong> Crafted by <strong>Design Suvidha Digital</strong> for Kundan Jewellers (Malhar Rd, Ludhiana)</span>
+    <a class="preview-cta" href="https://wa.me/919509022983?text=Hi%20Design%20Suvidha%2C%20I%20saw%20the%20Kundan%20Jewellers%20website%20preview%20and%20want%20to%20launch%20it!" target="_blank" rel="noopener noreferrer">Launch This Website ↗</a>
+  </div>
+
+  <script>
+    document.getElementById('wa-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('f-name').value.trim();
+      var dt = document.getElementById('f-date').value.trim() || 'Upcoming';
+      var cat = document.getElementById('f-cat').value;
+      var msg = 'Hi Kundan Jewellers, my name is ' + name + '. Looking for ' + cat + ' (' + dt + '). Please share catalogue & showroom slot.';
+      window.open('https://wa.me/919815600992?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
