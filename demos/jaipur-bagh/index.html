@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Jaipur Bagh — Boutique Hotel &amp; Wedding Lawn (Concept Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fcf6ee;--card:#ffffff;--terra:#b4532a;--emerald:#1d4e3e;--ink:#2a1d17;--muted:#6e5b52;--line:#e9dac9;--accent:#ea580c}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:radial-gradient(ellipse 800px 420px at 85% 0%,rgba(180,83,42,.12),transparent 60%),var(--bg);color:var(--ink);line-height:1.6;padding-bottom:86px}
+    h1,h2,h3{font-family:'Cormorant Garamond',serif}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+    header{background:rgba(252,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:15px 0;gap:12px}
+    .brand strong{font-family:'Cormorant Garamond',serif;font-size:1.55rem;color:var(--terra);display:block;letter-spacing:.06em}
+    .brand span{font-size:.72rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 21px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.89rem;border:none;cursor:pointer}
+    .btn-terra{background:var(--terra);color:#fff}
+    .hero{padding:60px 0 42px;display:grid;grid-template-columns:1.22fr .95fr;gap:36px;align-items:center}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;padding:38px 0}}
+    .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(29,78,62,.1);color:var(--emerald);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+    h1{font-size:clamp(2.5rem,5.4vw,3.9rem);line-height:1.05;margin-bottom:14px;color:var(--ink)}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 50px rgba(42,29,23,.09)}
+    .form{display:grid;gap:11px;margin-top:14px}
+    input,select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);font-size:.9rem;background:#fffaf4}
+    .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0 40px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+    .card h3{color:var(--terra);font-size:1.38rem;margin-bottom:6px}
+    .card p{color:var(--muted);font-size:.88rem}
+    .preview-bar{position:fixed;left:0;right:0;bottom:0;background:#10131a;color:#f5f5f7;border-top:2px solid var(--accent);padding:12px 18px;z-index:50;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:.84rem}
+    .preview-bar a{background:var(--accent);color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand"><strong>JAIPUR BAGH</strong><span>Boutique Courtyard Hotel &amp; Wedding Lawn · Vaishali Nagar</span></div>
+        <a href="#dates" class="btn btn-terra">Check 2027 Dates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="pill">Intimate Heritage Weddings · Boutique Stays</span>
+        <h1>Rajasthani Courtyard Charm for Unforgettable Weddings.</h1>
+        <p style="color:var(--muted);margin-bottom:24px;max-width:52ch;">Host candle-lit sangeet nights, sunlit haldi lawns &amp; boutique guest stays right in Vaishali Nagar — backed by instant WhatsApp date availability &amp; venue tour booking.</p>
+        <a href="#dates" class="btn btn-terra">Book Lawn Walkthrough</a>
+      </div>
+
+      <aside class="panel" id="dates">
+        <h3 style="font-size:1.6rem;color:var(--terra);">Check Muhurat Availability</h3>
+        <p style="font-size:.84rem;color:var(--muted);">Instant package deck + courtyard tour timing on WhatsApp.</p>
+        <form class="form" id="lead-form">
+          <input type="text" id="f-name" placeholder="Your Full Name" required>
+          <input type="tel" id="f-phone" placeholder="10-Digit WhatsApp Number" required>
+          <select id="f-ev">
+            <option>Full Wedding + Rooms Buyout</option>
+            <option>Haldi / Mehendi / Sangeet Lawn</option>
+            <option>Reception / Anniversary Gala</option>
+            <option>Corporate Retreat / Stay</option>
+          </select>
+          <input type="text" id="f-date" placeholder="Preferred Month (e.g. Feb / Nov 2027)">
+          <button class="btn btn-terra" type="submit" style="justify-content:center;">Get Venue Package →</button>
+          <p id="f-msg" style="font-size:.8rem;color:var(--emerald);"></p>
+        </form>
+      </aside>
+    </section>
+
+    <div class="grid3">
+      <div class="card"><h3>Wedding Season Meta Ads</h3><p>Capture families shortlisting boutique lawns for Jan–Mar &amp; winter 2027 muhurats before dates sell out.</p></div>
+      <div class="card"><h3>Courtyard Tour Reels</h3><p>Golden-hour lawn &amp; room highlight Reels built to spark instant DM/WhatsApp date enquiries.</p></div>
+      <div class="card"><h3>Automated Visit CRM</h3><p>Instant brochure delivery, site-visit confirmation &amp; warm follow-up nudges until booking advance is locked.</p></div>
+    </div>
+  </main>
+
+  <div class="preview-bar">
+    <span><strong>Concept Preview</strong> built for Jaipur Bagh by <strong>Design Suvidha Digital</strong> (Wedding Ads + Reels + WA Booking CRM)</span>
+    <a href="/proposal/?client=Jaipur%20Bagh&city=Vaishali%20Nagar%2C%20Jaipur&plan=elite&demo=/demos/jaipur-bagh/">Launch This Funnel →</a>
+  </div>
+
+  <script>
+    document.getElementById('lead-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const ev = document.getElementById('f-ev').value;
+      const dt = document.getElementById('f-date').value.trim();
+      document.getElementById('f-msg').textContent = 'Preview verified! Opening WhatsApp...';
+      fetch('https://www.designsuvidha.com/api/leads?action=capture', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ business_name: name, phone, city: 'Jaipur', category: 'Jaipur Bagh Demo', message: `${ev} | ${dt}`, source: 'demo_jaipurbagh' })
+      }).catch(() => {});
+      const txt = encodeURIComponent(`Hi Sarvan, I tested the Jaipur Bagh wedding funnel preview (${ev}). Let's talk!`);
+      setTimeout(() => { window.open(`https://wa.me/919509022983?text=${txt}`, '_blank'); }, 500);
+    });
+  </script>
+</body>
+</html>

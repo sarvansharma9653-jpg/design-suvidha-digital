@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rajvesh Elite — C-Scheme, Jaipur (Bridal Couture Preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#fdf9f6;--card:#ffffff;--crimson:#7b1d2e;--gold:#b68d40;--ink:#231418;--muted:#6d5a5f;--line:#eadce0;--accent:#ea580c}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Inter',sans-serif;background:radial-gradient(ellipse 760px 420px at 82% 0%,rgba(123,29,46,.1),transparent 60%),var(--bg);color:var(--ink);line-height:1.6;padding-bottom:86px}
+    h1,h2,h3{font-family:'Cormorant Garamond',serif}
+    .wrap{max-width:1090px;margin:0 auto;padding:0 22px}
+    header{background:rgba(253,249,246,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:15px 0;gap:12px}
+    .brand strong{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--crimson);letter-spacing:.1em;display:block}
+    .brand span{font-size:.71rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 21px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.89rem;border:none;cursor:pointer}
+    .btn-crimson{background:var(--crimson);color:#fff}
+    .hero{padding:60px 0 42px;display:grid;grid-template-columns:1.22fr .95fr;gap:36px;align-items:center}
+    @media(max-width:860px){.hero{grid-template-columns:1fr;padding:38px 0}}
+    .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(123,29,46,.08);color:var(--crimson);font-size:.73rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+    h1{font-size:clamp(2.5rem,5.4vw,3.9rem);line-height:1.05;margin-bottom:14px}
+    .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 18px 48px rgba(35,20,24,.08)}
+    .form{display:grid;gap:11px;margin-top:14px}
+    input,select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);font-size:.9rem;background:#fffcfc}
+    .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:22px 0 40px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+    .card h3{color:var(--crimson);font-size:1.35rem;margin-bottom:6px}
+    .card p{color:var(--muted);font-size:.88rem}
+    .preview-bar{position:fixed;left:0;right:0;bottom:0;background:#10131a;color:#f5f5f7;border-top:2px solid var(--accent);padding:12px 18px;z-index:50;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:.84rem}
+    .preview-bar a{background:var(--accent);color:#fff;padding:8px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand"><strong>RAJVESH ELITE</strong><span>Bridal Couture Atelier · C-Scheme, Jaipur</span></div>
+        <a href="#fitting" class="btn btn-crimson">Book Bridal Trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="pill">Bespoke Bridal Lehengas · Private Appointments</span>
+        <h1>Handcrafted Bridal Couture Made for Your Spotlight.</h1>
+        <p style="color:var(--muted);margin-bottom:24px;max-width:52ch;">Editorial lookbook showcase connecting Instagram Reel admirers directly to private C-Scheme fitting appointments &amp; automated WhatsApp catalog previews.</p>
+        <a href="#fitting" class="btn btn-crimson">Request Private Fitting</a>
+      </div>
+
+      <aside class="panel" id="fitting">
+        <h3 style="font-size:1.55rem;color:var(--crimson);">Book Couture Appointment</h3>
+        <p style="font-size:.84rem;color:var(--muted);">Get bridal catalog + fitting availability on WhatsApp instantly.</p>
+        <form class="form" id="lead-form">
+          <input type="text" id="f-name" placeholder="Bride / Family Name" required>
+          <input type="tel" id="f-phone" placeholder="10-Digit WhatsApp Number" required>
+          <select id="f-cat">
+            <option>Bridal Lehenga (Custom)</option>
+            <option>Sangeet / Reception Gown</option>
+            <option>Family Trousseau Styling</option>
+            <option>Video-Call Lookbook Preview</option>
+          </select>
+          <input type="text" id="f-date" placeholder="Wedding Month (optional)">
+          <button class="btn btn-crimson" type="submit" style="justify-content:center;">Get Lookbook &amp; Trial Slot →</button>
+          <p id="f-msg" style="font-size:.8rem;color:var(--crimson);"></p>
+        </form>
+      </aside>
+    </section>
+
+    <div class="grid3">
+      <div class="card"><h3>Bridal Catalog Funnel</h3><p>Replace scattered DMs with one mobile-first lookbook page built to convert brides fast.</p></div>
+      <div class="card"><h3>Meta Ads + Styling Reels</h3><p>Target engaged brides in Jaipur &amp; nearby cities searching bespoke bridal outfits for 2027 weddings.</p></div>
+      <div class="card"><h3>WhatsApp Trial Reminders</h3><p>Instant lookbook delivery, fitting confirmations &amp; warm follow-ups so booked trials actually walk in.</p></div>
+    </div>
+  </main>
+
+  <div class="preview-bar">
+    <span><strong>Concept Preview</strong> built for Rajvesh Elite by <strong>Design Suvidha Digital</strong> (Bridal Ads + Lookbook + WA Booking)</span>
+    <a href="/proposal/?client=Rajvesh%20Elite&city=C-Scheme%2C%20Jaipur&plan=scale&demo=/demos/rajvesh-elite/">Launch This Funnel →</a>
+  </div>
+
+  <script>
+    document.getElementById('lead-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const cat = document.getElementById('f-cat').value;
+      const dt = document.getElementById('f-date').value.trim();
+      document.getElementById('f-msg').textContent = 'Preview verified! Opening WhatsApp...';
+      fetch('https://www.designsuvidha.com/api/leads?action=capture', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ business_name: name, phone, city: 'Jaipur', category: 'Rajvesh Elite Demo', message: `${cat} | ${dt}`, source: 'demo_rajvesh' })
+      }).catch(() => {});
+      const txt = encodeURIComponent(`Hi Sarvan, I tested the Rajvesh Elite bridal couture preview (${cat}). Let's discuss!`);
+      setTimeout(() => { window.open(`https://wa.me/919509022983?text=${txt}`, '_blank'); }, 500);
+    });
+  </script>
+</body>
+</html>
