@@ -212,12 +212,38 @@
     });
   }
 
+  function showOfflineWarning() {
+    const appList = document.getElementById('approvals-list');
+    if (!appList || document.getElementById('hq-offline-banner')) return;
+    if (getToken()) return;
+    const banner = document.createElement('div');
+    banner.id = 'hq-offline-banner';
+    banner.style.cssText = 'margin:12px 0 16px;padding:12px 16px;border-radius:12px;background:rgba(234,88,12,0.14);border:1px solid rgba(234,88,12,0.45);color:#ffd7c2;font-size:0.88rem;';
+    banner.innerHTML = '<strong>⚠️ Offline Sample Mode:</strong> Yahan Approve dabane se <em>real message send nahi hota</em> (sirf browser preview save hota hai). Real outreach ke liye upar <strong>Connect Live CRM</strong> par apna PIN daalein!';
+    appList.parentNode.insertBefore(banner, appList);
+  }
+
+  function removeOfflineWarning() {
+    const b = document.getElementById('hq-offline-banner');
+    if (b) b.remove();
+  }
+
   function renderLiveApprovals(approvalsData) {
     const box = document.getElementById('approvals-list');
     if (!box || !approvalsData.length) return;
+    removeOfflineWarning();
     box.innerHTML = approvalsData.map(a => {
-      const canSendWA = a.channel === 'WhatsApp' && String(a.recipient_contact || '').replace(/[^0-9]/g, '').length >= 10 && a.status !== 'Sent';
-      const badgeClass = a.status === 'Sent' || a.status === 'Approved' ? 'pill-ok' : (a.status === 'Rejected' ? 'pill-next' : 'pill-wait');
+      const digits = String(a.recipient_contact || '').replace(/[^0-9]/g, '');
+      const waDigits = digits.length === 10 ? '91' + digits : digits;
+      const hasPhone = a.channel === 'WhatsApp' && waDigits.length >= 12;
+      const canAction = a.status !== 'Sent';
+      const badgeClass = a.status === 'Sent' ? 'pill-ok' : (a.status === 'Approved' ? 'pill-ok' : (a.status === 'Rejected' ? 'pill-next' : 'pill-wait'));
+      const waDirect = hasPhone
+        ? `<a class="btn-sm btn-ghost" href="https://wa.me/${waDigits}?text=${encodeURIComponent(a.body || '')}" target="_blank" rel="noopener noreferrer">Send Now (WA ↗)</a>`
+        : '';
+      const resultLine = a.send_result
+        ? `<div class="muted" style="margin-top:6px;font-size:0.78rem;">Status log: <code>${escapeHtml(a.send_result)}</code></div>`
+        : '';
       return `
         <div class="queue-item">
           <div class="queue-head">
@@ -225,13 +251,41 @@
             <span class="${badgeClass}">${escapeHtml(a.status)}</span>
           </div>
           <div class="queue-body" style="white-space:pre-wrap;">${escapeHtml(a.body)}</div>
+          ${resultLine}
           <div class="btn-group">
-            ${canSendWA ? `<button class="btn-sm btn-ok" data-supa-send-wa="${a.id}" type="button">Approve &amp; Send via CRM</button>` : ''}
+            ${canAction && hasPhone ? `<button class="btn-sm btn-ok" data-supa-approve-auto="${a.id}" type="button">Approve for Auto-Send</button>` : ''}
+            ${waDirect}
             <button class="btn-sm btn-primary" data-supa-appr="${a.id}" type="button">Approve &amp; Copy</button>
-            <button class="btn-sm btn-warn" data-supa-rej="${a.id}" type="button">Skip</button>
+            ${canAction ? `<button class="btn-sm btn-warn" data-supa-rej="${a.id}" type="button">Skip</button>` : ''}
           </div>
         </div>`;
     }).join('');
+
+    box.querySelectorAll('[data-supa-approve-auto]').forEach(btn => btn.addEventListener('click', async () => {
+      const a = approvalsData.find(x => x.id === btn.dataset.supaApproveAuto);
+      if (!a) return;
+      btn.disabled = true;
+      btn.textContent = 'Queueing...';
+      const resp = await apiFetch('/api/leads', {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'update_approval',
+          id: a.id,
+          status: 'Approved',
+          send_result: 'QUEUED: Waiting for Team Auto-Sender (runs every 15 min)'
+        })
+      });
+      if (resp.ok) {
+        a.status = 'Approved';
+        a.send_result = 'QUEUED: Waiting for Team Auto-Sender (runs every 15 min)';
+        renderLiveApprovals(approvalsData);
+        showToast('Approved! Auto-Sender will dispatch within 15 min.');
+      } else {
+        btn.disabled = false;
+        btn.textContent = 'Approve for Auto-Send';
+        showToast('Could not approve — check CRM session');
+      }
+    }));
 
     box.querySelectorAll('[data-supa-appr]').forEach(btn => btn.addEventListener('click', async () => {
       const a = approvalsData.find(x => x.id === btn.dataset.supaAppr);
@@ -250,43 +304,6 @@
       a.status = 'Rejected';
       renderLiveApprovals(approvalsData);
       showToast('Draft skipped');
-    }));
-
-    box.querySelectorAll('[data-supa-send-wa]').forEach(btn => btn.addEventListener('click', async () => {
-      const a = approvalsData.find(x => x.id === btn.dataset.supaSendWa);
-      if (!a) return;
-      btn.disabled = true;
-      btn.textContent = 'Sending...';
-      try {
-        const waResp = await apiFetch('/api/send-message', {
-          method: 'POST',
-          body: JSON.stringify({ to: a.recipient_contact, message: a.body, type: 'text' })
-        });
-        const waJson = await waResp.json();
-        const ok = waResp.ok && waJson.success;
-        await apiFetch('/api/leads', {
-          method: 'POST',
-          body: JSON.stringify({
-            action: 'update_approval',
-            id: a.id,
-            status: ok ? 'Sent' : 'Approved',
-            send_result: ok ? 'Sent via Cloud API' : (waJson.error || `HTTP ${waResp.status}`)
-          })
-        });
-        if (ok && a.lead_id) {
-          await apiFetch('/api/leads', {
-            method: 'POST',
-            body: JSON.stringify({ action: 'update_lead', id: a.lead_id, stage: 'Contacted' })
-          });
-        }
-        a.status = ok ? 'Sent' : 'Approved';
-        renderLiveApprovals(approvalsData);
-        showToast(ok ? 'Sent via WhatsApp Cloud API!' : `Draft approved (API note: ${waJson.error || 'check 24h window'})`);
-      } catch (e) {
-        btn.disabled = false;
-        btn.textContent = 'Approve & Send via CRM';
-        showToast('Send failed — check network');
-      }
     }));
   }
 
@@ -321,6 +338,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     updateHeaderButton();
+    if (!getToken()) showOfflineWarning();
     const btn = document.getElementById('btn-live-crm');
     if (btn) btn.addEventListener('click', openLoginModal);
     if (getToken()) syncLiveData();
