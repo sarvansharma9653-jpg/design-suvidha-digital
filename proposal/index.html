@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Growth Proposal — Design Suvidha Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080b;
+      --card: #10131a;
+      --card-2: #161a24;
+      --line: rgba(255,255,255,0.1);
+      --text: #f5f6fa;
+      --muted: #9aa3b2;
+      --orange: #ea580c;
+      --lime: #a3ff3e;
+      --green: #16a34a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(ellipse 850px 460px at 80% -10%, rgba(234,88,12,0.18), transparent 60%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 18px 80px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--line); margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 99px; background: var(--orange); box-shadow: 0 0 14px var(--orange); }
+    .badge { font-size: 0.75rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: rgba(163,255,62,0.12); color: var(--lime); border: 1px solid rgba(163,255,62,0.3); }
+    .hero {
+      background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+      padding: 32px; margin-bottom: 22px;
+    }
+    .hero small { color: var(--orange); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; }
+    .hero h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin: 8px 0 10px; }
+    .hero p { color: var(--muted); max-width: 68ch; }
+    .proof-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 22px;
+    }
+    .proof-box {
+      background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+    }
+    .proof-box strong { display: block; font-size: 1.45rem; font-family: 'Space Grotesk', sans-serif; color: var(--lime); }
+    .proof-box span { font-size: 0.8rem; color: var(--muted); }
+    .plans {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 22px 0;
+    }
+    .plan {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+      display: flex; flex-direction: column; cursor: pointer; transition: 0.2s ease;
+    }
+    .plan:hover { border-color: rgba(234,88,12,0.5); }
+    .plan.selected { border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange), 0 18px 40px rgba(234,88,12,0.16); background: linear-gradient(180deg, rgba(234,88,12,0.1), var(--card) 55%); }
+    .plan .tag { font-size: 0.72rem; font-weight: 700; color: var(--lime); letter-spacing: 0.06em; text-transform: uppercase; min-height: 18px; }
+    .plan h3 { font-size: 1.25rem; margin: 4px 0 8px; }
+    .price { font-size: 1.9rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; margin-bottom: 12px; }
+    .price small { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .plan ul { list-style: none; display: grid; gap: 8px; font-size: 0.9rem; color: #d5dbe6; margin-bottom: 16px; }
+    .plan ul li::before { content: "✓ "; color: var(--lime); font-weight: 700; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; margin-bottom: 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 700; text-decoration: none;
+      border: 1px solid transparent; cursor: pointer; font-size: 0.95rem;
+    }
+    .btn-wa { background: var(--green); color: #fff; }
+    .btn-orange { background: var(--orange); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+    .builder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 14px; }
+    input, select {
+      width: 100%; background: var(--card-2); color: var(--text); border: 1px solid var(--line);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
+    }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+    @media print {
+      body { background: #fff; color: #111; }
+      .no-print { display: none !important; }
+      .hero, .card, .plan { background: #fff; border-color: #ddd; box-shadow: none; }
+      .proof-box strong, .plan ul li::before { color: #c2410c; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="brand-dot"></span> Design Suvidha Digital</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge" id="valid-badge">Proposal Valid: 7 Days</span>
+        <button class="btn btn-ghost no-print" type="button" onclick="window.print()" style="padding:7px 14px;font-size:0.82rem;">Print / PDF</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <small>CUSTOM GROWTH PROPOSAL</small>
+      <h1>Growth Plan for <span id="client-name">Your Business</span></h1>
+      <p id="client-sub">Prepared by Sarvan Sharma · Design Suvidha Digital (Jaipur &amp; Ludhiana). Complete performance ads, Reels content, landing page &amp; WhatsApp enquiry automation — zero fluff, full transparency.</p>
+      <div id="demo-banner" style="display:none;margin-top:16px;padding:12px 16px;border-radius:12px;background:rgba(234,88,12,0.12);border:1px solid rgba(234,88,12,0.35);display:none;">
+        <strong>Custom Concept Website Preview Ready:</strong>
+        <a id="demo-link" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--lime);font-weight:700;margin-left:6px;">Open Live Preview ↗</a>
+      </div>
+      <div class="proof-strip">
+        <div class="proof-box"><strong>626+</strong><span>Verified Meta Leads</span></div>
+        <div class="proof-box"><strong>₹7.88</strong><span>Lowest Verified CPL</span></div>
+        <div class="proof-box"><strong>6.1x</strong><span>Top Client ROAS (Loknath)</span></div>
+        <div class="proof-box"><strong>26+</strong><span>Active Real Clients</span></div>
+      </div>
+    </section>
+
+    <div class="plans" id="plans-grid"></div>
+
+    <section class="card">
+      <h2>Selected Package Summary</h2>
+      <p style="color:var(--muted);margin-top:4px;">Click any package above to switch before confirming. <strong>Client ad spend (Meta/Google) is always billed directly by the platform to your account</strong> — never hidden inside our retainer.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px;padding:16px;border-radius:14px;background:var(--card-2);border:1px solid var(--line);">
+        <div>
+          <strong id="sum-title" style="font-size:1.1rem;">Business Scale-Up</strong>
+          <div id="sum-sub" style="font-size:0.85rem;color:var(--muted);">Launch within 48–72 hours after creative approval</div>
+        </div>
+        <div style="text-align:right;">
+          <strong id="sum-price" style="font-size:1.7rem;color:var(--lime);font-family:'Space Grotesk',sans-serif;">₹24,999/mo</strong>
+          <div id="sum-gst" style="font-size:0.78rem;color:var(--muted);">+ optional add-ons if chosen</div>
+        </div>
+      </div>
+      <div class="cta-row no-print">
+        <a id="btn-accept-wa" class="btn btn-wa" href="#" target="_blank" rel="noopener noreferrer">Approve &amp; Start on WhatsApp →</a>
+        <a class="btn btn-orange" href="https://digital.designsuvidha.com/#proof" target="_blank" rel="noopener noreferrer">See Verified Proof</a>
+      </div>
+      <p class="note">Next steps after approval: 10-min kickoff call → ad account access / creative brief → campaigns &amp; WhatsApp enquiry flow live in 48–72 hrs.</p>
+    </section>
+
+    <section class="card no-print" id="builder-card" style="display:none;">
+      <h3>Owner Quick Proposal Link Builder</h3>
+      <p style="font-size:0.85rem;color:var(--muted);">Fill client details to generate a clean WhatsApp-ready shareable URL.</p>
+      <div class="builder">
+        <input id="b-client" type="text" placeholder="Business / School Name">
+        <input id="b-city" type="text" placeholder="City / Area (e.g. Jaipur)">
+        <select id="b-plan">
+          <option value="starter">Essential Growth — ₹9,999/mo</option>
+          <option value="scale" selected>Business Scale-Up — ₹24,999/mo</option>
+          <option value="elite">Elite Brand &amp; CRM — ₹49,999/mo</option>
+        </select>
+        <input id="b-demo" type="text" placeholder="Optional Demo URL">
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-orange" type="button" id="b-gen">Generate &amp; Copy Link</button>
+        <span id="b-out" style="font-size:0.82rem;color:var(--lime);word-break:break-all;"></span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PLANS = {
+      starter: {
+        tag: 'FAST START',
+        name: 'Essential Growth',
+        price: 9999,
+        features: [
+          '1 Meta or Google Lead Campaign',
+          'Social Creatives & Monthly Calendar',
+          'Direct WhatsApp Enquiry Setup',
+          'Basic Performance Snapshot (Weekly)',
+          'Best for Gyms, Salons, Tutors & Local Shops'
+        ]
+      },
+      scale: {
+        tag: 'MOST POPULAR',
+        name: 'Business Scale-Up',
+        price: 24999,
+        features: [
+          'Meta + Google Performance Lead Ads',
+          'Reels Scripts, Posters & High-Converting Ad Copies',
+          'WhatsApp Cloud API Auto-Reply & CRM Pipeline',
+          'Mobile Lead Landing Page Funnel',
+          'Weekly KPI Report & Live Optimization Call',
+          'Best for Schools, Coaching, Clinics & Jewellers'
+        ]
+      },
+      elite: {
+        tag: 'FULL GROWTH ENGINE',
+        name: 'Elite Brand & CRM',
+        price: 49999,
+        features: [
+          'Multi-Campaign Meta + Google Full-Funnel Ads',
+          'Dedicated Monthly Reels + Static Creative Studio',
+          'Full Website / Conversion Funnel + WhatsApp Bot',
+          'Day 1 / 3 / 7 Automated Follow-Up System',
+          'Priority Support & Bi-Weekly Strategy Reviews',
+          'Best for Resorts, Builders, Hospitals & Exporters'
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const client = params.get('client') || 'Your Business';
+    const city = params.get('city') || '';
+    const demo = params.get('demo') || '';
+    let selectedPlan = PLANS[params.get('plan')] ? params.get('plan') : 'scale';
+    const setupFee = Number(params.get('setup') || 0);
+
+    document.title = `Growth Proposal for ${client} — Design Suvidha Digital`;
+    document.getElementById('client-name').textContent = city ? `${client} (${city})` : client;
+    if (demo) {
+      const box = document.getElementById('demo-banner');
+      const link = document.getElementById('demo-link');
+      box.style.display = 'block';
+      link.href = demo;
+    }
+    if (params.get('build') === '1') {
+      document.getElementById('builder-card').style.display = 'block';
+    }
+
+    function render() {
+      const grid = document.getElementById('plans-grid');
+      grid.innerHTML = Object.entries(PLANS).map(([k, p]) => `
+        <article class="plan ${k === selectedPlan ? 'selected' : ''}" data-plan="${k}">
+          <div class="tag">${p.tag}</div>
+          <h3>${p.name}</h3>
+          <div class="price">₹${p.price.toLocaleString('en-IN')}<small>/mo</small></div>
+          <ul>${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+          <span style="margin-top:auto;font-size:0.82rem;font-weight:700;color:${k === selectedPlan ? 'var(--lime)' : 'var(--muted)'};">
+            ${k === selectedPlan ? '● SELECTED PLAN' : 'Click to Select'}
+          </span>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-plan]').forEach(el => {
+        el.addEventListener('click', () => { selectedPlan = el.dataset.plan; render(); });
+      });
+
+      const sp = PLANS[selectedPlan];
+      document.getElementById('sum-title').textContent = sp.name;
+      document.getElementById('sum-price').textContent = `₹${sp.price.toLocaleString('en-IN')}/mo`;
+      document.getElementById('sum-gst').textContent = setupFee > 0
+        ? `+ ₹${setupFee.toLocaleString('en-IN')} one-time setup · Ad spend separate`
+        : 'Ad spend paid directly to Meta/Google';
+
+      const msg = encodeURIComponent(
+        `Hi Sarvan, I reviewed the Design Suvidha Digital proposal for ${client} (${sp.name} - Rs ${sp.price.toLocaleString('en-IN')}/mo). Let's confirm the kickoff call!`
+      );
+      document.getElementById('btn-accept-wa').href = `https://wa.me/919509022983?text=${msg}`;
+    }
+
+    document.getElementById('b-gen').addEventListener('click', () => {
+      const q = new URLSearchParams();
+      q.set('client', document.getElementById('b-client').value.trim() || 'Client Name');
+      const bc = document.getElementById('b-city').value.trim();
+      if (bc) q.set('city', bc);
+      q.set('plan', document.getElementById('b-plan').value);
+      const bd = document.getElementById('b-demo').value.trim();
+      if (bd) q.set('demo', bd);
+      const url = `${location.origin}/proposal/?${q.toString()}`;
+      document.getElementById('b-out').textContent = url;
+      navigator.clipboard?.writeText(url).catch(() => {});
+    });
+
+    render();
+  </script>
+</body>
+</html>
